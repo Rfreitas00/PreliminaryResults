@@ -1,0 +1,748 @@
+<TestSuiteResult>
+  <Metadata>
+    <PromptScenario>Generate tests that represent all scenarios where an user wants to brew a coffee with sugar and without milk, considering that it is possible to occur faults, cancellations and lack of ingredients.</PromptScenario>
+    <SourceModel>Coffee machine</SourceModel>
+    <TotalTestCases>25</TotalTestCases>
+  </Metadata>
+  <TestCases>
+
+    <TestCase id="TC01">
+      <Objective>Initial cup check passes on the first attempt (0 retries, Attempt=0), then the user presses cancel at v_CupInPlace.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CCL_BTN</SignalsID></Step>
+        <Step sequence="5"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>Attempt=0 after start. Cancel returns the machine to v_NoCoffee without brewing and without a fault message.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC02">
+      <Objective>Initial cup check passes on the first attempt (Attempt=0), then coffee is unavailable (coffee_available=0), giving fault F-CFU and cancellation.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="5"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="6"><Element>e_EndofCoffee</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="7"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="8"><Element>e_NeedsRefill</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_Cancelling</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="10"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>fault_message = COFFEE_UNAVAILABLE (F-CFU). The machine cancels, returns to v_NoCoffee and does not brew.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC03">
+      <Objective>Initial cup check passes on the first attempt (Attempt=0), coffee is available, then the user cancels at v_Sugar?.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="5"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="6"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="7"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="8"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CCL_BTN</SignalsID></Step>
+        <Step sequence="9"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>Cancel at the sugar question returns the machine to v_NoCoffee without brewing and without a fault message.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC04">
+      <Objective>Initial cup check passes on the first attempt (Attempt=0), sugar is requested but unavailable (sugar_available=0), giving fault F-SGR and cancellation.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="5"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="6"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="7"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="8"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_NoSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="12"><Element>e_EndOfSugar</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="14"><Element>e_NeedsRefill</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_Cancelling</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="16"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>fault_message = SUGAR_UNAVAILABLE (F-SGR). The machine cancels, returns to v_NoCoffee and does not brew.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC05">
+      <Objective>Initial cup check passes on the first attempt (Attempt=0), sugar is added, then the user cancels at v_Milk?.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="5"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="6"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="7"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="8"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="14"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CCL_BTN</SignalsID></Step>
+        <Step sequence="15"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>Cancel at the milk question returns the machine to v_NoCoffee without brewing and without a fault message.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC06">
+      <Objective>Success path with no retries at either cup check: initial Attempt=0, sugar added, milk declined, 
+        Attempt reset to 0, cup detected immediately, coffee brewed and cup removed.</Objective>
+      <PathToTraverse>
+        <Step sequence="1">
+          <Element>v_NoCoffee</Element>
+          <ElementType>Vertex</ElementType>
+          <SignalsActivated>No</SignalsActivated>
+          <SignalsID>None</SignalsID>
+        </Step>
+        <Step sequence="2">
+          <Element>e_StartButtonPressed</Element>
+          <ElementType>Edge</ElementType>
+          <SignalsActivated>Yes</SignalsActivated>
+          <SignalsID>STR_BTN, ATP</SignalsID>
+        </Step>
+        <Step sequence="3">
+          <Element>v_CupInPlace</Element>
+          <ElementType>Vertex</ElementType>
+          <SignalsActivated>Yes</SignalsActivated>
+          <SignalsID>CUP_PLC</SignalsID>
+        </Step>
+        <Step sequence="4">
+          <Element>e_Continue</Element>
+          <ElementType>Edge</ElementType>
+          <SignalsActivated>No</SignalsActivated>
+          <SignalsID>None</SignalsID>
+        </Step>
+        <Step sequence="5">
+          <Element>v_CoffeeAvail?</Element>
+          <ElementType>Vertex</ElementType>
+          <SignalsActivated>Yes</SignalsActivated>
+          <SignalsID>CFE_AVL, CFE_LVL</SignalsID>
+        </Step>
+        <Step sequence="6">
+          <Element>e_Yes</Element>
+          <ElementType>Edge</ElementType>
+          <SignalsActivated>No</SignalsActivated>
+          <SignalsID>None</SignalsID>
+        </Step>
+      ...
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>brew_complete = 1, no fault_message. The coffee with sugar and without milk is poured, 
+          the cup is removed and the machine returns to v_NoCoffee.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC07">
+      <Objective>Initial Attempt=0 with no retries; at the pre-brewing check the cup is missing once (fault F-CPB, Attempt=1, guard Attempt&lt;=1 true), then detected, and the coffee is brewed.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="5"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="6"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="7"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="8"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="14"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="15"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="16"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="17"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="18"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="19"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="20"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="21"><Element>v_Brewing</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="22"><Element>e_CoffeeDone</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>BRW_CPL</SignalsID></Step>
+        <Step sequence="23"><Element>v_PourCup</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="24"><Element>e_CupRemoved</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="25"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>fault_message = CUP_NOT_DETECTED_BEFORE_BREWING (F-CPB) is shown once. After one retry the cup is detected, brew_complete = 1, and the machine returns to v_NoCoffee.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC08">
+      <Objective>Initial Attempt=0 with no retries; at the pre-brewing check the cup is missing twice (Attempt=2, guard Attempt&gt;1 true), giving fault F-CPB, timeout and cancellation.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="5"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="6"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="7"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="8"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="14"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="15"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="16"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="17"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="18"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="19"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="20"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="21"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="22"><Element>e_TimeOut</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="23"><Element>v_Cancelling</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="24"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="25"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>fault_message = CUP_NOT_DETECTED_BEFORE_BREWING (F-CPB) on both failed checks. Attempt reaches 2, the timeout fires, the machine cancels without brewing (brew_complete not set) and returns to v_NoCoffee.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC09">
+      <Objective>Initial cup check needs 1 retry (F-CPC, Attempt=1, guard Attempt&lt;=2 true), then the user cancels at v_CupInPlace.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CCL_BTN</SignalsID></Step>
+        <Step sequence="9"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>fault_message = CUP_NOT_DETECTED_INITIAL_CHECK (F-CPC) is shown once. Cancel then returns the machine to v_NoCoffee without brewing.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC10">
+      <Objective>Initial cup check needs 1 retry (F-CPC, Attempt=1), then coffee is unavailable, giving fault F-CFU and cancellation.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_EndofCoffee</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="12"><Element>e_NeedsRefill</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_Cancelling</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="14"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown once, then fault_message = COFFEE_UNAVAILABLE (F-CFU). The machine cancels, returns to v_NoCoffee and does not brew.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC11">
+      <Objective>Initial cup check needs 1 retry (F-CPC, Attempt=1), coffee is available, then the user cancels at v_Sugar?.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="12"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CCL_BTN</SignalsID></Step>
+        <Step sequence="13"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown once. Cancel at the sugar question returns the machine to v_NoCoffee without brewing.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC12">
+      <Objective>Initial cup check needs 1 retry (F-CPC, Attempt=1), then sugar is unavailable, giving fault F-SGR and cancellation.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="12"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_NoSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="16"><Element>e_EndOfSugar</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="18"><Element>e_NeedsRefill</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="19"><Element>v_Cancelling</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="20"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="21"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown once, then fault_message = SUGAR_UNAVAILABLE (F-SGR). The machine cancels, returns to v_NoCoffee and does not brew.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC13">
+      <Objective>Initial cup check needs 1 retry (F-CPC, Attempt=1), sugar is added, then the user cancels at v_Milk?.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="12"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="16"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="18"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CCL_BTN</SignalsID></Step>
+        <Step sequence="19"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown once. Cancel at the milk question returns the machine to v_NoCoffee without brewing.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC14">
+      <Objective>Success path after 1 initial cup retry (F-CPC, Attempt=1); Attempt is reset to 0 at e_No (milk declined), the cup is detected at once, and coffee with sugar is brewed.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="12"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="16"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="18"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="19"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="20"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="21"><Element>v_Brewing</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="22"><Element>e_CoffeeDone</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>BRW_CPL</SignalsID></Step>
+        <Step sequence="23"><Element>v_PourCup</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="24"><Element>e_CupRemoved</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="25"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown once during the initial check, brew_complete = 1, and the machine returns to v_NoCoffee after the cup is removed.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC15">
+      <Objective>1 initial cup retry (F-CPC, Attempt=1), Attempt reset to 0 at e_No (milk declined), then one missing-cup retry before brewing (F-CPB, Attempt=1, guard Attempt&lt;=1 true), then brewing.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="12"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="16"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="18"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="19"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="20"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="21"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="22"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="23"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="24"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="25"><Element>v_Brewing</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="26"><Element>e_CoffeeDone</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>BRW_CPL</SignalsID></Step>
+        <Step sequence="27"><Element>v_PourCup</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="28"><Element>e_CupRemoved</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="29"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown once and F-CPB is shown once. Both retries succeed, brew_complete = 1, and the machine returns to v_NoCoffee.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC16">
+      <Objective>1 initial cup retry (F-CPC, Attempt=1), Attempt reset to 0 at e_No (milk declined), then the cup is missing twice before brewing (F-CPB, Attempt=2, guard Attempt&gt;1 true), giving timeout and cancellation.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="9"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="10"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="11"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="12"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="16"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="18"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="19"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="20"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="21"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="22"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="23"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="24"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="25"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="26"><Element>e_TimeOut</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="27"><Element>v_Cancelling</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="28"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="29"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown once, then F-CPB is shown twice. The timeout fires when Attempt=2, the machine cancels without brewing and returns to v_NoCoffee.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC17">
+      <Objective>Initial cup check needs 2 retries (F-CPC, Attempt=2, guard Attempt&lt;=2 true both times), then the user cancels at v_CupInPlace.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="9"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="10"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="11"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="12"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CCL_BTN</SignalsID></Step>
+        <Step sequence="13"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>fault_message = CUP_NOT_DETECTED_INITIAL_CHECK (F-CPC) is shown twice. Cancel then returns the machine to v_NoCoffee without brewing.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC18">
+      <Objective>Initial cup check needs 2 retries (F-CPC, Attempt=2), then coffee is unavailable, giving fault F-CFU and cancellation.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="9"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="10"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="11"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_EndofCoffee</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="16"><Element>e_NeedsRefill</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_Cancelling</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="18"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="19"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown twice, then fault_message = COFFEE_UNAVAILABLE (F-CFU). The machine cancels, returns to v_NoCoffee and does not brew.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC19">
+      <Objective>Initial cup check needs 2 retries (F-CPC, Attempt=2), coffee is available, then the user cancels at v_Sugar?.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="9"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="10"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="11"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="16"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CCL_BTN</SignalsID></Step>
+        <Step sequence="17"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown twice. Cancel at the sugar question returns the machine to v_NoCoffee without brewing.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC20">
+      <Objective>Initial cup check needs 2 retries (F-CPC, Attempt=2), then sugar is unavailable, giving fault F-SGR and cancellation.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="9"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="10"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="11"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="16"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="18"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="19"><Element>v_NoSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="20"><Element>e_EndOfSugar</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="21"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="22"><Element>e_NeedsRefill</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="23"><Element>v_Cancelling</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="24"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="25"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown twice, then fault_message = SUGAR_UNAVAILABLE (F-SGR). The machine cancels, returns to v_NoCoffee and does not brew.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC21">
+      <Objective>Initial cup check needs 2 retries (F-CPC, Attempt=2), sugar is added, then the user cancels at v_Milk?.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="9"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="10"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="11"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="16"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="18"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="19"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="20"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="21"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="22"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CCL_BTN</SignalsID></Step>
+        <Step sequence="23"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown twice. Cancel at the milk question returns the machine to v_NoCoffee without brewing.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC22">
+      <Objective>Success path after 2 initial cup retries (F-CPC, Attempt=2); Attempt is reset to 0 at e_No (milk declined), the cup is detected at once, and coffee with sugar is brewed.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="9"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="10"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="11"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="16"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="18"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="19"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="20"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="21"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="22"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="23"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="24"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="25"><Element>v_Brewing</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="26"><Element>e_CoffeeDone</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>BRW_CPL</SignalsID></Step>
+        <Step sequence="27"><Element>v_PourCup</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="28"><Element>e_CupRemoved</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="29"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown twice during the initial check, brew_complete = 1, and the machine returns to v_NoCoffee after the cup is removed.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC23">
+      <Objective>2 initial cup retries (F-CPC, Attempt=2), Attempt reset to 0 at e_No (milk declined), then one missing-cup retry before brewing (F-CPB, Attempt=1, guard Attempt&lt;=1 true), then brewing.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="9"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="10"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="11"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="16"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="18"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="19"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="20"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="21"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="22"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="23"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="24"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="25"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="26"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="27"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="28"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="29"><Element>v_Brewing</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="30"><Element>e_CoffeeDone</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>BRW_CPL</SignalsID></Step>
+        <Step sequence="31"><Element>v_PourCup</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="32"><Element>e_CupRemoved</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="33"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown twice and F-CPB is shown once. Both retry loops succeed, brew_complete = 1, and the machine returns to v_NoCoffee.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC24">
+      <Objective>2 initial cup retries (F-CPC, Attempt=2), Attempt reset to 0 at e_No (milk declined), then the cup is missing twice before brewing (F-CPB, Attempt=2, guard Attempt&gt;1 true), giving timeout and cancellation.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="9"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="10"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="11"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="12"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="13"><Element>v_CoffeeAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CFE_AVL, CFE_LVL</SignalsID></Step>
+        <Step sequence="14"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="15"><Element>v_Sugar?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_REQ</SignalsID></Step>
+        <Step sequence="16"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="17"><Element>v_SugarAvail?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>SGR_AVL, SGR_LVL</SignalsID></Step>
+        <Step sequence="18"><Element>e_Yes</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="19"><Element>v_AddSugar</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="20"><Element>e_Continue</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="21"><Element>v_Milk?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>MLK_REQ</SignalsID></Step>
+        <Step sequence="22"><Element>e_No</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="23"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="24"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="25"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="26"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="27"><Element>v_CupPlaced?</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="28"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="29"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="30"><Element>e_TimeOut</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="31"><Element>v_Cancelling</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="32"><Element>e_Cancel</Element><ElementType>Edge</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="33"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>F-CPC is shown twice, then F-CPB is shown twice. The timeout fires when Attempt=2, the machine cancels without brewing and returns to v_NoCoffee.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+    <TestCase id="TC25">
+      <Objective>Initial cup check fails three times (F-CPC, Attempt=3, guard Attempt&lt;=2 false and Attempt&gt;2 true), giving timeout straight back to v_NoCoffee before coffee, sugar or milk is considered.</Objective>
+      <PathToTraverse>
+        <Step sequence="1"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+        <Step sequence="2"><Element>e_StartButtonPressed</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>STR_BTN, ATP</SignalsID></Step>
+        <Step sequence="3"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="4"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="5"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="6"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="7"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="8"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="9"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="10"><Element>e_CheckCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="11"><Element>v_CupInPlace</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>CUP_PLC</SignalsID></Step>
+        <Step sequence="12"><Element>e_NoCup</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="13"><Element>v_FaultMessage</Element><ElementType>Vertex</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>FLT_MSG</SignalsID></Step>
+        <Step sequence="14"><Element>e_TimeOut</Element><ElementType>Edge</ElementType><SignalsActivated>Yes</SignalsActivated><SignalsID>ATP</SignalsID></Step>
+        <Step sequence="15"><Element>v_NoCoffee</Element><ElementType>Vertex</ElementType><SignalsActivated>No</SignalsActivated><SignalsID>None</SignalsID></Step>
+      </PathToTraverse>
+      <ExpectedOutcome>
+        <Assertion>fault_message = CUP_NOT_DETECTED_INITIAL_CHECK (F-CPC) is shown three times. Attempt reaches 3, the timeout returns the machine directly to v_NoCoffee, and no coffee is brewed.</Assertion>
+      </ExpectedOutcome>
+    </TestCase>
+
+  </TestCases>
+</TestSuiteResult>

@@ -1,0 +1,33 @@
+<TestSuiteResult>
+  <Metadata>
+    <PromptScenario>Include the usage scenario</PromptScenario>
+    <SourceModel>Name of the model being tested</SourceModel>
+    <TotalTestCases>Number of test cases that form the test suite</TotalTestCases>
+  </Metadata>
+
+  <TestCases>
+    <TestCase id="Test Case ID">
+      <Objective>Describe the objective detailing what it test beyond the prompt scenario</Objective>
+
+      <PathToTraverse>
+        <Step sequence="1">
+          <Element>v_NoCoffee</Element>
+          <ElementType>Vertex</ElementType>
+          <SignalsActivated>None</SignalsActivated>
+          <Signals>None</Signals>
+        </Step>
+
+        <Step sequence="2">
+          <Element>e_StartButtonPressed</Element>
+          <ElementType>Edge</ElementType>
+          <SignalsActivated>Yes</SignalsActivated>
+          <SignalsID>STR_BTN</SignalsID>
+        </Step>
+      </PathToTraverse>
+      
+      <ExpectedOutcome>
+        <Assertion> Indicate what outcome is expected, could be a coffee being brewed, a failure message, or any other expected result</Assertion>
+      </ExpectedOutcome>
+    </TestCase>  
+  </TestCases>
+</TestSuiteResult>

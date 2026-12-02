@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Signals xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance">
+    <Signal id= "SGR_REQ">
+        <Type>Input</Type>
+        <DataType>Boolean</DataType>
+        <LogicalName>sugar_requested</LogicalName>
+        <PossibleValues>
+            <Value>0</Value><Value>1</Value>
+        </PossibleValues>
+        <GWSource>
+            <Element type="Vertex" id="469ae830-a001-11ea-bdbe-75843b6fed4c">v_Sugar?</Element>
+        </GWSource>
+    </Signal>
+    <Signal id="MLK_REQ">
+        <Type>Input</Type>
+        <DataType>Boolean</DataType>
+        <LogicalName>milk_requested</LogicalName>
+        <PossibleValues>
+            <Value>0</Value><Value>1</Value>
+        </PossibleValues>
+        <GWSource>
+            <Element type ="Vertex" id="f29fb4b0-a0bc-11ea-bdbe-75843b6fed4c">v_Milk?</Element>
+        </GWSource>
+    </Signal>
+    <Signal id="STR_BTN">
+        <Type>Input</Type>
+        <DataType>Boolean</DataType>
+        <LogicalName>start_button</LogicalName>
+        <PossibleValues>
+            <Value>0</Value><Value>1</Value>
+        </PossibleValues>
+        <GWSource>
+            <Element type ="Edge" id="513969b0-a001-11ea-bdbe-75843b6fed4c">e_StartButtonPressed</Element>
+        </GWSource>
+    </Signal>
+    <Signal id="CCL_BTN">
+        <Type>Input</Type>
+        <DataType>Boolean</DataType>
+        <LogicalName>cancel_button</LogicalName>
+        <PossibleValues>
+            <Value>0</Value><Value>1</Value>
+        </PossibleValues>
+        <GWSource>
+            <Element type ="Edge" id="a328d740-a0bc-11ea-bdbe-75843b6fed4c">e_Cancel</Element>
+            <Element type ="Edge" id="d40a44c0-a0bc-11ea-bdbe-75843b6fed4c" >e_Cancel</Element>
+            <Element type ="Edge" id="c96d2d60-a0bd-11ea-bdbe-75843b6fed4c">e_Cancel</Element>                      
+        </GWSource>
+    </Signal>
+
+    <Signal id="CFE_AVL">
+        <Type>Input</Type>
+        <DataType>Boolean</DataType>
+        <LogicalName>coffee_available</LogicalName>
+        <PossibleValues>
+            <Value>0</Value><Value>1</Value>
+        </PossibleValues>
+        <SensorOutputReference>F-CFU</SensorOutputReference>
+        <GWSource>
+            <Element type ="Vertex" id="1d2837a0-a0d3-11ea-b88b-899e0519643a">v_CoffeeAvail?</Element>
+        </GWSource>
+    </Signal>
+    <Signal id="CFE_LVL">
+        <Type>Input</Type>
+        <DataType>Integer</DataType>
+        <LogicalName>coffee_level</LogicalName>
+        <PossibleValues min="0" max="100"/>
+        <GWSource>
+            <Element type ="Vertex" id="1d2837a0-a0d3-11ea-b88b-899e0519643a">v_CoffeeAvail?</Element>
+        </GWSource>
+    </Signal>
+    <Signal id="SGR_AVL">
+        <Type>Input</Type>
+        <DataType>Boolean</DataType>
+        <LogicalName>sugar_available</LogicalName>
+        <PossibleValues>
+            <Value>0</Value><Value>1</Value>
+        </PossibleValues>
+        <SensorOutputReference>F-SGR</SensorOutputReference>
+        <GWSource>
+            <Element type ="Vertex" id="7fb171e0-a0bd-11ea-bdbe-75843b6fed4c">v_SugarAvail?</Element>
+        </GWSource>
+    </Signal>
+    <Signal id="SGR_LVL">
+        <Type>Input</Type>
+        <DataType>Integer</DataType>
+        <LogicalName>sugar_level</LogicalName>
+        <PossibleValues min="0" max="100"/>
+        <GWSource>
+            <Element type ="Vertex" id="7fb171e0-a0bd-11ea-bdbe-75843b6fed4c">v_SugarAvail?</Element>
+        </GWSource>
+    </Signal>
+    <Signal id="MLK_AVL">
+        <Type>Input</Type>
+        <DataType>Boolean</DataType>
+        <LogicalName>milk_available</LogicalName>
+        <PossibleValues>
+            <Value>0</Value><Value>1</Value>
+        </PossibleValues>
+        <SensorOutputReference>F-MLK</SensorOutputReference>
+        <GWSource>
+            <Element type ="Vertex" id="b06825e0-a0bd-11ea-bdbe-75843b6fed4c">v_MilkAvail?</Element>
+        </GWSource>
+    </Signal>
+
+    <Signal id="MLK_LVL">
+        <Type>Input</Type>
+        <DataType>Integer</DataType>
+        <LogicalName>milk_level</LogicalName>
+        <PossibleValues min="0" max="100"/>
+        <GWSource>
+            <Element type ="Vertex" id="b06825e0-a0bd-11ea-bdbe-75843b6fed4c">v_MilkAvail?</Element>
+        </GWSource>
+    </Signal>
+
+    <Signal id="CUP_PLC">
+        <Type>Input</Type>
+        <DataType>Boolean</DataType>
+        <LogicalName>cup_placed</LogicalName>
+        <PossibleValues>
+            <Value>0</Value><Value>1</Value>
+        </PossibleValues>
+        <SensorOutputReference>F-CPC</SensorOutputReference>
+        <SensorOutputReference>F-CPB</SensorOutputReference>
+        <GWSource>
+            <Element type ="Vertex" id="46fb57b0-a001-11ea-bdbe-75843b6fed4c">v_CupInPlace</Element>
+            <Element type ="Vertex" id="e461cab0-a0cf-11ea-b88b-899e0519643a">v_CupPlaced?</Element>
+            <Element type ="Edge" id="2e2e70c0-a0bd-11ea-bdbe-75843b6fed4c">e_CupRemoved</Element>
+        </GWSource>
+    </Signal>
+
+    <Signal id="BRW_CPL">
+        <Type>Output</Type>
+        <DataType>Boolean</DataType>
+        <LogicalName>brew_complete</LogicalName>
+        <PossibleValues>
+            <Value>0</Value><Value>1</Value>
+        </PossibleValues>
+        <GWSource>
+            <Element type ="Edge" id="0d80f640-a0bd-11ea-bdbe-75843b6fed4c">e_CoffeeDone</Element>
+        </GWSource>
+    </Signal>
+
+    <Signal id="FLT_MSG">
+        <Type>Output</Type>
+        <DataType>Enum</DataType>
+        <LogicalName>fault_message</LogicalName>
+        <PossibleValues representation="FaultId">
+        <Value id="F-CPC"
+               vertexId="8a2e7d20-a0c7-11ea-b88b-899e0519643a"
+               triggerEdgeId="992c6120-a0c7-11ea-b88b-899e0519643a">
+            CUP_NOT_DETECTED_INITIAL_CHECK
+        </Value>
+        <Value id="F-SGR"
+               vertexId="452e10b0-a0d0-11ea-b88b-899e0519643a"
+               triggerEdgeId="4f3f1f40-a0d0-11ea-b88b-899e0519643a">
+            SUGAR_UNAVAILABLE
+        </Value>
+        <Value id="F-MLK"
+               vertexId="56021440-a0d0-11ea-b88b-899e0519643a"
+               triggerEdgeId="a27304b0-a0d0-11ea-b88b-899e0519643a">
+            MILK_UNAVAILABLE
+        </Value>
+        <Value id="F-CPB"
+               vertexId="e4862620-a0d0-11ea-b88b-899e0519643a"
+               triggerEdgeId="21116aa0-a0d1-11ea-b88b-899e0519643a">
+            CUP_NOT_DETECTED_BEFORE_BREWING
+        </Value>
+        <Value id="F-CFU"
+               vertexId="59e9a750-a0d3-11ea-b88b-899e0519643a"
+               triggerEdgeId="8d4ed980-a0d3-11ea-b88b-899e0519643a">
+            COFFEE_UNAVAILABLE
+        </Value>
+        </PossibleValues>
+    </Signal>
+
+    <Signal id="ATP">
+        <Type>Internal</Type>
+        <DataType>Integer</DataType>
+        <LogicalName>attempt</LogicalName>
+        <PossibleValues min="0" max="3" />
+        <GWSource>
+            <Element type="GlobalVariable">Attempt</Element>
+            <Element type="Action">Attempt=0</Element>
+            <Element type="Action">Attempt++</Element>
+            <Element type="Guard">Attempt&lt;=2</Element>
+            <Element type="Guard">Attempt&gt;2</Element>
+        </GWSource>
+    </Signal>
+</Signals>
