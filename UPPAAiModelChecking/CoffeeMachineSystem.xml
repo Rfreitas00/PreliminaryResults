@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Global declarations
+int Attempt = 0;
+</declaration>
+	<template>
+		<name x="5" y="5">CoffeeMachineModel</name>
+		<declaration>// local declarations</declaration>
+		<location id="id0" x="30" y="55">
+			<name x="30" y="35">v_NoCoffee</name>
+		</location>
+		<location id="id1" x="513" y="99">
+			<name x="513" y="79">v_Sugar</name>
+		</location>
+		<location id="id2" x="553" y="-13">
+			<name x="553" y="-33">v_CupInPlace</name>
+		</location>
+		<location id="id3" x="285" y="300">
+			<name x="285" y="280">v_Milk</name>
+		</location>
+		<location id="id4" x="52" y="407">
+			<name x="52" y="387">v_Brewing</name>
+		</location>
+		<location id="id5" x="49" y="239">
+			<name x="49" y="219">v_PourCup</name>
+		</location>
+		<location id="id6" x="515" y="205">
+			<name x="515" y="185">v_SugarAvail</name>
+		</location>
+		<location id="id7" x="287" y="404">
+			<name x="287" y="384">v_MilkAvail</name>
+		</location>
+		<location id="id8" x="290" y="-75">
+			<name x="290" y="-95">v_FaultMessage</name>
+		</location>
+		<location id="id9" x="488" y="302">
+			<name x="488" y="282">v_AddSugar</name>
+		</location>
+		<location id="id10" x="613" y="304">
+			<name x="613" y="284">v_NoSugar</name>
+		</location>
+		<location id="id11" x="291" y="516">
+			<name x="291" y="496">v_AddMilk</name>
+		</location>
+		<location id="id12" x="398" y="517">
+			<name x="398" y="497">v_NoMilk</name>
+		</location>
+		<location id="id13" x="54" y="518">
+			<name x="54" y="498">v_CupPlaced</name>
+		</location>
+		<location id="id14" x="618" y="665">
+			<name x="618" y="645">v_FaultMessage_2</name>
+		</location>
+		<location id="id15" x="307" y="654">
+			<name x="307" y="634">v_FaultMessage_3</name>
+		</location>
+		<location id="id16" x="-161" y="787">
+			<name x="-161" y="767">v_Cancelling</name>
+		</location>
+		<location id="id17" x="-11" y="681">
+			<name x="-11" y="661">v_FaultMessage_4</name>
+		</location>
+		<location id="id18" x="723" y="97">
+			<name x="723" y="77">v_CoffeeAvail</name>
+		</location>
+		<location id="id19" x="730" y="744">
+			<name x="730" y="724">v_FaultMessage_5</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id20">
+			<source ref="id0"/>
+			<target ref="id2"/>
+			<label kind="assignment" x="467" y="17">Attempt=0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<nail x="0" y="25"/>
+			<nail x="60" y="25"/>
+		</transition>
+		<transition id="id22">
+			<source ref="id2"/>
+			<target ref="id0"/>
+		</transition>
+		<transition id="id23">
+			<source ref="id1"/>
+			<target ref="id0"/>
+		</transition>
+		<transition id="id24">
+			<source ref="id4"/>
+			<target ref="id5"/>
+		</transition>
+		<transition id="id25">
+			<source ref="id5"/>
+			<target ref="id0"/>
+		</transition>
+		<transition id="id26">
+			<source ref="id1"/>
+			<target ref="id3"/>
+		</transition>
+		<transition id="id27">
+			<source ref="id1"/>
+			<target ref="id6"/>
+		</transition>
+		<transition id="id28">
+			<source ref="id3"/>
+			<target ref="id7"/>
+		</transition>
+		<transition id="id29">
+			<source ref="id3"/>
+			<target ref="id0"/>
+		</transition>
+		<transition id="id30">
+			<source ref="id2"/>
+			<target ref="id8"/>
+			<label kind="assignment" x="280" y="-51">Attempt++</label>
+		</transition>
+		<transition id="id31">
+			<source ref="id8"/>
+			<target ref="id2"/>
+			<label kind="guard" x="467" y="-59">Attempt&lt;=2</label>
+		</transition>
+		<transition id="id32">
+			<source ref="id8"/>
+			<target ref="id0"/>
+			<label kind="guard" x="34" y="-17">Attempt&gt;2</label>
+		</transition>
+		<transition id="id33">
+			<source ref="id9"/>
+			<target ref="id3"/>
+		</transition>
+		<transition id="id34">
+			<source ref="id6"/>
+			<target ref="id9"/>
+		</transition>
+		<transition id="id35">
+			<source ref="id6"/>
+			<target ref="id10"/>
+		</transition>
+		<transition id="id36">
+			<source ref="id7"/>
+			<target ref="id11"/>
+		</transition>
+		<transition id="id37">
+			<source ref="id7"/>
+			<target ref="id12"/>
+		</transition>
+		<transition id="id38">
+			<source ref="id10"/>
+			<target ref="id14"/>
+		</transition>
+		<transition id="id39">
+			<source ref="id12"/>
+			<target ref="id15"/>
+		</transition>
+		<transition id="id40">
+			<source ref="id3"/>
+			<target ref="id13"/>
+			<label kind="assignment" x="110" y="467">Attempt=0</label>
+		</transition>
+		<transition id="id41">
+			<source ref="id13"/>
+			<target ref="id4"/>
+		</transition>
+		<transition id="id42">
+			<source ref="id13"/>
+			<target ref="id17"/>
+			<label kind="assignment" x="17" y="629">Attempt++</label>
+		</transition>
+		<transition id="id43">
+			<source ref="id17"/>
+			<target ref="id13"/>
+			<label kind="guard" x="51" y="552">Attempt&lt;=1</label>
+		</transition>
+		<transition id="id44">
+			<source ref="id11"/>
+			<target ref="id13"/>
+		</transition>
+		<transition id="id45">
+			<source ref="id17"/>
+			<target ref="id16"/>
+			<label kind="guard" x="-127" y="688">Attempt&gt;1</label>
+		</transition>
+		<transition id="id46">
+			<source ref="id15"/>
+			<target ref="id16"/>
+		</transition>
+		<transition id="id47">
+			<source ref="id14"/>
+			<target ref="id16"/>
+		</transition>
+		<transition id="id48">
+			<source ref="id16"/>
+			<target ref="id0"/>
+		</transition>
+		<transition id="id49">
+			<source ref="id18"/>
+			<target ref="id1"/>
+		</transition>
+		<transition id="id50">
+			<source ref="id2"/>
+			<target ref="id18"/>
+		</transition>
+		<transition id="id51">
+			<source ref="id18"/>
+			<target ref="id19"/>
+		</transition>
+		<transition id="id52">
+			<source ref="id19"/>
+			<target ref="id16"/>
+		</transition>
+	</template>
+	<system>
+system CoffeeMachineModel;
+	</system>
+	<queries>
+		<query>
+			<formula>E&lt;&gt; CoffeeMachineModel.v_Brewing</formula>
+			<comment>Check if brewing state is reachable</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; CoffeeMachineModel.v_PourCup</formula>
+			<comment>Check if pour cup state is reachable</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; CoffeeMachineModel.v_Cancelling</formula>
+			<comment>Check if cancelling state is reachable</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>A[] not deadlock</formula>
+			<comment>Check for deadlock freedom</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>A[] Attempt &lt;= 3</formula>
+			<comment>Check safety bound on global Attempt variable</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; CoffeeMachineModel.v_NoSugar</formula>
+			<comment>Ingredient branch reachability: No Sugar</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; CoffeeMachineModel.v_AddMilk</formula>
+			<comment>Ingredient branch reachability: Add Milk</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; CoffeeMachineModel.v_NoMilk</formula>
+			<comment>Ingredient branch reachability: No Milk</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; CoffeeMachineModel.v_SugarAvail</formula>
+			<comment>Ingredient availability check reachability: Sugar</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; CoffeeMachineModel.v_MilkAvail</formula>
+			<comment>Ingredient availability check reachability: Milk</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>A[] (CoffeeMachineModel.v_Cancelling imply (Attempt &gt;= 0))</formula>
+			<comment>Safety invariant: Attempt is non-negative when entering cancelling state</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; (Attempt == 3)</formula>
+			<comment>Reachability of maximum cup-check attempt threshold (Attempt == 3)</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:26:01 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>A[] (CoffeeMachineModel.v_FaultMessage imply (Attempt &gt;= 1))</formula>
+			<comment>Conditional Safety Invariant: fault message implies attempt &gt;= 1</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:30:19 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>A[] (CoffeeMachineModel.v_Cancelling imply (Attempt &gt;= 0))</formula>
+			<comment>Conditional Safety Invariant: cancelling implies attempt &gt;= 0</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:30:19 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>A[] (CoffeeMachineModel.v_NoCoffee imply not deadlock)</formula>
+			<comment>Bounded Liveness: no coffee state is never deadlocked</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:30:19 +0000">
+			</result>
+		</query>
+		<query>
+			<formula>A[] (CoffeeMachineModel.v_PourCup imply not deadlock)</formula>
+			<comment>Bounded Liveness: pour cup state is never deadlocked</comment>
+			<result outcome="success" type="quality" timestamp="2026-11-06 16:30:19 +0000">
+			</result>
+		</query>
+	</queries>
+</nta>
